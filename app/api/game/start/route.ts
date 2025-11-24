@@ -38,8 +38,6 @@ export async function POST(request: Request) {
     console.log(`[StartGame] Game ${game.gameId} started, emitting event...`);
     // Notify all subscribers of the game state change
     gameEvents.emit(game.gameId);
-    console.log(`[StartGame] Event emitted for game ${game.gameId}`);
-
     // Return success - game state update will come via SSE
     return NextResponse.json({ success: true });
 }

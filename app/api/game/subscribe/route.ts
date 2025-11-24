@@ -22,13 +22,11 @@ export async function GET(request: NextRequest) {
       // Send initial game state
       const sendGameState = async () => {
         try {
-          console.log(`[SSE] Sending game state for game ${gameId}, player ${playerIndex}`);
           const game = await db.find<Game>('game', gameId);
           if (game) {
             const gameState = gameStateForPlayer(game, playerIndex);
             const data = `data: ${JSON.stringify(gameState)}\n\n`;
             controller.enqueue(encoder.encode(data));
-            console.log(`[SSE] Game state sent successfully`);
           } else {
             console.log(`[SSE] Game ${gameId} not found`);
           }
