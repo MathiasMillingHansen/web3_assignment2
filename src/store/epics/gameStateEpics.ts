@@ -79,18 +79,15 @@ const subscribeToGameEpic: Epic = (action$) =>
     filter(slice.actions.subscribeToGameRequest.match),
     mergeMap((action) => {
       const { gameId, playerIndex } = action.payload;
-      console.log(`[Epic] Subscribing to game ${gameId} for player ${playerIndex}`);
       
       return new Observable((subscriber) => {
         const eventSource = new EventSource(`/api/game/subscribe?gameId=${gameId}&playerIndex=${playerIndex}`);
         
         eventSource.onopen = () => {
-          console.log(`[Epic] SSE connection opened for game ${gameId}`);
         };
         
         eventSource.onmessage = (event) => {
           try {
-            console.log(`[Epic] Received SSE message:`, event.data);
             const gameState = JSON.parse(event.data) as api.GameState;
             subscriber.next(slice.actions.gameStateUpdate(gameState));
           } catch (error) {
@@ -106,7 +103,6 @@ const subscribeToGameEpic: Epic = (action$) =>
         
         // Cleanup on unsubscribe
         return () => {
-          console.log(`[Epic] Closing SSE connection for game ${gameId}`);
           eventSource.close();
         };
       }).pipe(

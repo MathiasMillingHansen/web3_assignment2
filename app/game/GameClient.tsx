@@ -27,9 +27,6 @@ function GamePageContent({ initialGameState }: GameClientProps) {
   const error = useAppSelector(state => state.gameState.error);
   const dispatch = useAppDispatch();
 
-  console.log('playerIndex', playerIndex);
-  console.log('game', gameState);
-
   const [wildCardIndex, setWildCardIndex] = useState<number | null>(null);
   const [saidUno, setSaidUno] = useState(false);
 

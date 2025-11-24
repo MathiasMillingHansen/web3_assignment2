@@ -96,7 +96,6 @@ export const gameStateSlice = createSlice({
       state.error = null;
     },
     gameStateUpdate: (state, action: PayloadAction<api.GameState>) => {
-      console.log('[Redux] gameStateUpdate called with:', action.payload);
       state.isLoading = false;
       state.currentGame = action.payload;
       // Ensure gameId and playerIndex are set

@@ -11,7 +11,6 @@ export async function upsert<T>(table: string, id: string, data: T): Promise<voi
     let dataString = JSON.stringify(data, null, 2);
     await fs.mkdir(tablePath, { recursive: true });
     await fs.writeFile(recordPath, dataString, 'utf-8');
-    console.log(`[db] put ${recordPath}`, data);
 }
 
 export async function find<T>(table: string, id: string): Promise<T | null> {
@@ -20,7 +19,6 @@ export async function find<T>(table: string, id: string): Promise<T | null> {
     try {
         let dataString = await fs.readFile(recordPath, 'utf-8');
         let data = JSON.parse(dataString);
-        console.log(`[db] get ${recordPath}`, data);
         return data as T;
     } catch (error: any) {
         if (error.code === 'ENOENT') return null;

@@ -254,12 +254,9 @@ export function playAction(round: Round, playerIndex: number, action: GameAction
         // Only clear UNO flag if player no longer has exactly 1 card
         // (they either won with 0 cards, or drew cards and now have more than 1)
         let newSaidUno = ensureSaidUnoArray(roundAfterEffect.saidUno);
-        console.log(`[UNO] After playing card, player ${playerIndex} has ${newHand.length} cards. saidUno before:`, newSaidUno);
         if (newHand.length !== 1) {
             newSaidUno = newSaidUno.filter((p: number) => p !== playerIndex);
-            console.log(`[UNO] Cleared UNO flag for player ${playerIndex}. saidUno after:`, newSaidUno);
         } else {
-            console.log(`[UNO] Keeping UNO flag for player ${playerIndex} (still has 1 card)`);
         }
         
         return { type: 'OK', round: { ...roundAfterEffect, saidUno: newSaidUno } };
@@ -278,7 +275,6 @@ export function playAction(round: Round, playerIndex: number, action: GameAction
         const newSaidUno = currentSaidUno.includes(playerIndex) 
             ? currentSaidUno 
             : [...currentSaidUno, playerIndex];
-        console.log(`[UNO] Player ${playerIndex} said UNO. Current saidUno:`, newSaidUno);
         return { type: 'OK', round: { ...round, saidUno: newSaidUno } };
     }
     
@@ -286,21 +282,15 @@ export function playAction(round: Round, playerIndex: number, action: GameAction
         const targetIndex = action.targetPlayer;
         const saidUnoArray = ensureSaidUnoArray(round.saidUno);
         
-        console.log(`[UNO] Player ${playerIndex} challenging player ${targetIndex}`);
-        console.log(`[UNO] Target has ${round.hands[targetIndex]?.length} cards`);
-        console.log(`[UNO] saidUno array:`, saidUnoArray);
-        console.log(`[UNO] Target in saidUno array?`, saidUnoArray.includes(targetIndex));
         
         // Check if target player has exactly 1 card and hasn't said UNO
         if (round.hands[targetIndex]?.length === 1 && !saidUnoArray.includes(targetIndex)) {
             // Challenge successful! Target draws 2 cards as penalty
-            console.log(`[UNO] Challenge successful! Player ${targetIndex} draws 2 cards`);
             const roundAfterPenalty = drawCardsToPlayer(round, targetIndex, 2);
             return { type: 'OK', round: roundAfterPenalty };
         }
         
         // Challenge failed or invalid - challenger might draw penalty
-        console.log(`[UNO] Challenge failed!`);
         return { type: 'ERROR', message: 'Invalid UNO challenge' };
     }
 

@@ -7,7 +7,6 @@ class GameEventEmitter {
   private listeners: Map<string, Set<GameUpdateListener>> = new Map();
 
   constructor() {
-    console.log('[GameEventEmitter] New instance created');
   }
 
   subscribe(gameId: string, listener: GameUpdateListener): () => void {
@@ -15,14 +14,12 @@ class GameEventEmitter {
       this.listeners.set(gameId, new Set());
     }
     this.listeners.get(gameId)!.add(listener);
-    console.log(`[GameEvents] Subscribed to game ${gameId}. Total subscribers: ${this.listeners.get(gameId)!.size}`);
 
     // Return unsubscribe function
     return () => {
       const gameListeners = this.listeners.get(gameId);
       if (gameListeners) {
         gameListeners.delete(listener);
-        console.log(`[GameEvents] Unsubscribed from game ${gameId}. Remaining subscribers: ${gameListeners.size}`);
         if (gameListeners.size === 0) {
           this.listeners.delete(gameId);
         }
@@ -32,7 +29,6 @@ class GameEventEmitter {
 
   emit(gameId: string): void {
     const gameListeners = this.listeners.get(gameId);
-    console.log(`[GameEvents] Emitting event for game ${gameId}. Subscribers: ${gameListeners?.size ?? 0}`);
     if (gameListeners) {
       gameListeners.forEach(listener => listener(gameId));
     }
