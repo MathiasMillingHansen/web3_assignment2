@@ -34,8 +34,6 @@ export async function POST(request: Request) {
         round,
     };
     await db.upsert<Game>('game', game.gameId, inGame);
-    
-    console.log(`[StartGame] Game ${game.gameId} started, emitting event...`);
     // Notify all subscribers of the game state change
     gameEvents.emit(game.gameId);
     // Return success - game state update will come via SSE
