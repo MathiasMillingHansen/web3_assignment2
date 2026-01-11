@@ -89,6 +89,7 @@ function isPlayable(card: Card, hand: Card[], topCard: Card, topColor: Color): b
             // Wild Draw +4 can only be played if no other cards are playable
             return !hand.some(c => {
                 if (c === card) return false;
+
                 if (c.type === 'WILD' || c.type === 'WILD DRAW') return false;
 
                 if ('color' in c && c.color === topColor) return true;

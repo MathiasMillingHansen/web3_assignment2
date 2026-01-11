@@ -37,11 +37,8 @@ function GamePageContent({ initialGameState }: GameClientProps) {
   }, [dispatch, initialGameState, reduxGameState]);
 
   useEffect(() => {
-    // Subscribe to game updates via SSE
     dispatch(slice.actions.subscribeToGameRequest({ gameId, playerIndex }));
-    
-    // Cleanup: unsubscribe when component unmounts
-    return () => {
+    return () => { // Cleanup when unmounted
       dispatch(slice.actions.unsubscribeFromGame());
     };
   }, [dispatch, gameId, playerIndex]);
@@ -142,7 +139,7 @@ function GamePageContent({ initialGameState }: GameClientProps) {
 
       // Send action to server
       dispatch(slice.actions.playActionRequest({ gameId, playerIndex, action: playCardAction(cardIndex) }));
-      
+
       // Reset UNO flag after playing
       setSaidUno(false);
     };
@@ -162,7 +159,7 @@ function GamePageContent({ initialGameState }: GameClientProps) {
       // Reset UNO flag when drawing
       setSaidUno(false);
     };
-    
+
     const handleSayUno = () => {
       if (!myTurn) return;
       // Send SAY_UNO action immediately
@@ -247,7 +244,7 @@ function GamePageContent({ initialGameState }: GameClientProps) {
               >
                 {isLoading ? 'Drawing...' : 'Draw Card'}
               </button>
-              
+
               {/* Say UNO Button - show when player has 2 cards */}
               {roundState.myHand.length === 2 && (
                 <button

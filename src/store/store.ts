@@ -11,9 +11,7 @@ export const store = configureStore({
     gameState: gameStateReducer,
   },
   middleware: (getDefaultMiddleware) =>
-    getDefaultMiddleware({
-      serializableCheck: false, // RxJS observables aren't serializable
-    }).concat(epicMiddleware),
+    getDefaultMiddleware({ serializableCheck: false, }).concat(epicMiddleware),
 });
 
 // Run the root epic

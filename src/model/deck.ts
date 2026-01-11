@@ -5,17 +5,16 @@ import * as _ from 'lodash'
 export type Deck = ReadonlyArray<Card>;
 export type { Card } from './card';
 
-//Fill out the empty functions
 export function createInitialDeck(): Deck
 {
-    let numbers = Array.from({ length: 9 }, (_, i) => i + 1); // Create array with items 1..9
+    let numbers = Array.from({ length: 9 }, (_, i) => i + 1);
 
     let cards: Card[] = colors.flatMap(color => [
         { type: 'NUMBERED', color, number: 0 },
 
         ...numbers.flatMap(number => [
             { type: 'NUMBERED' as const, color, number },
-            { type: 'NUMBERED' as const, color, number }
+            { type: 'NUMBERED' as const, color, number },
         ]),
 
         { type: 'SKIP', color },

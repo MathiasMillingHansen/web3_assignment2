@@ -26,9 +26,9 @@ const joinGameEpic: Epic = (action$) =>
       ajax
         .post<{ playerIndex: number }>('/api/game/join', action.payload, { 'Content-Type': 'application/json' })
         .pipe(
-          map(response => slice.actions.joinGameSuccess({ 
+          map(response => slice.actions.joinGameSuccess({
             playerIndex: response.response.playerIndex,
-            gameId: action.payload.gameId 
+            gameId: action.payload.gameId
           })),
           catchError(error => of(slice.actions.joinGameFailure(errorMessageFromAjax(error))))
         )
@@ -79,13 +79,13 @@ const subscribeToGameEpic: Epic = (action$) =>
     filter(slice.actions.subscribeToGameRequest.match),
     mergeMap((action) => {
       const { gameId, playerIndex } = action.payload;
-      
+
       return new Observable((subscriber) => {
         const eventSource = new EventSource(`/api/game/subscribe?gameId=${gameId}&playerIndex=${playerIndex}`);
-        
+
         eventSource.onopen = () => {
         };
-        
+
         eventSource.onmessage = (event) => {
           try {
             const gameState = JSON.parse(event.data) as api.GameState;
@@ -94,13 +94,13 @@ const subscribeToGameEpic: Epic = (action$) =>
             console.error('Error parsing SSE data:', error);
           }
         };
-        
+
         eventSource.onerror = (error) => {
           console.error('SSE error:', error);
           eventSource.close();
           subscriber.error(error);
         };
-        
+
         // Cleanup on unsubscribe
         return () => {
           eventSource.close();
