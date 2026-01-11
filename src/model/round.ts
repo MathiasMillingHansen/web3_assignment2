@@ -82,23 +82,19 @@ export type PlayResult = PlayContinue | PlayWinner | PlayError;
 function isPlayable(card: Card, hand: Card[], topCard: Card, topColor: Color): boolean {
     switch (card.type) {
         case 'WILD': {
-            // Regular wild cards can be played anytime
             return true;
         } break;
 
         case 'WILD DRAW': {
             // Wild Draw +4 can only be played if no other cards are playable
             return !hand.some(c => {
-                if (c === card) return false; // Don't check the wild draw itself
-                if (c.type === 'WILD' || c.type === 'WILD DRAW') return false; // Don't check other wild cards
+                if (c === card) return false;
+                if (c.type === 'WILD' || c.type === 'WILD DRAW') return false;
 
-                // Check if this card matches color
                 if ('color' in c && c.color === topColor) return true;
 
-                // Check if numbered card matches number
                 if (c.type === 'NUMBERED' && topCard.type === 'NUMBERED' && c.number === topCard.number) return true;
 
-                // Check if special card matches type
                 if ((c.type === 'REVERSE' || c.type === 'SKIP' || c.type === 'DRAW') && c.type === topCard.type) return true;
 
                 return false;
