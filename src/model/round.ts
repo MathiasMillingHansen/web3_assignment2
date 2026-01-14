@@ -132,7 +132,6 @@ const drawCardsToPlayer = (round: Round, playerIndex: number, count: number): Ro
     }
     return {
         ...round,
-        saidUno: round.saidUno,
         hands: round.hands.map((hand, index) => index === playerIndex ? [...hand, ...card] : hand),
         drawPile: round.drawPile.slice(count)
     };
@@ -145,7 +144,6 @@ const drawCard = (round: Round): Round => {
 function swapDirection(round: Round): Round {
     return {
         ...round,
-        saidUno: round.saidUno,
         direction: round.direction == 1 ? -1 : 1,
     };
 }
